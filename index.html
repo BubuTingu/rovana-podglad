@@ -15,8 +15,16 @@ body{margin:0;min-height:100svh;background:#F8FAF9;color:#121513;font-family:Sat
 .logo svg{height:30px;width:auto;fill:#47744A}
 h1{margin:72px 0 0;font:500 clamp(34px,4vw,52px)/1.08 'General Sans',Satoshi,sans-serif;letter-spacing:-.025em}
 .data{margin:16px 0 0;font-size:17px;color:#5E6662}
-.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:32px;margin-top:48px}
-.karta{display:block;max-width:760px;color:inherit;text-decoration:none}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:56px 32px;margin-top:48px}
+.wersja{max-width:760px;min-width:0}
+.zmiany{margin-top:32px;padding-top:24px;border-top:1px solid rgba(18,21,19,.14);font-size:16px;line-height:1.5;color:#5E6662}
+.zmiany h2{margin:0 0 8px;font:500 20px/1.25 'General Sans',Satoshi,sans-serif;letter-spacing:-.01em;color:#121513}
+.zmiany p{margin:0}
+.zmiany h3{margin:24px 0 8px;font-size:15px;font-weight:700;color:#47744A}
+.zmiany ul{margin:0;padding:0;list-style:none}
+.zmiany li{position:relative;padding:5px 0 5px 20px;color:#121513;text-wrap:pretty}
+.zmiany li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:#47744A}
+.karta{display:block;color:inherit;text-decoration:none}
 .kadr{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;container-type:inline-size;background:#EEF1EF;border:1px solid rgba(18,21,19,.14);border-radius:6px}
 .kadr iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;transform:scale(var(--s,.5));pointer-events:none}
 .opis{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px}
@@ -39,14 +47,46 @@ h1{margin:72px 0 0;font:500 clamp(34px,4vw,52px)/1.08 'General Sans',Satoshi,san
   <h1>Projekt strony</h1>
   <p class="data">Ostatnia zmiana: 27&nbsp;grudnia 2026</p>
   <div class="lista">
-  <a class="karta" href="rovana-wersja-10.html">
+  <article class="wersja"><a class="karta" href="rovana-wersja-10.html">
     <span class="kadr" aria-hidden="true"><iframe src="rovana-wersja-10.html" title="" tabindex="-1" loading="lazy" scrolling="no"></iframe></span>
     <span class="opis"><b>Wersja 10</b><span class="btn">Otwórz<svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
   </a>
-  <a class="karta" href="rovana-wersja-6.html">
+  <section class="zmiany"><h2>Co się zmieniło</h2><p>Powstała na podstawie wersji&nbsp;6.</p>
+<h3><time datetime="2026-12-27">27&nbsp;grudnia 2026</time></h3>
+<ul>
+<li>Zdjęcie na początku strony jest osobną kartą z&nbsp;marginesami. Drugi wariant do porównania: zdjęcie na całą szerokość.</li>
+<li>„Dlaczego Rovana” ma trzy warianty do wyboru: spokojny, z&nbsp;kafelkami i&nbsp;na zielonym tle.</li>
+<li>W&nbsp;zielonym wariancie „Dlaczego Rovana” jest nowe zdjęcie: zbliżenie boksu w&nbsp;restauracji.</li>
+<li>„Co robimy” ma nowy układ: wysokie zdjęcie po lewej, a&nbsp;nagłówek i&nbsp;opis nad prawym zdjęciem.</li>
+<li>Przy zaproszeniu do wyceny jest nowa wizualizacja wnętrza restauracji.</li>
+<li>Przyciski na początku strony są na jednej wysokości z&nbsp;opisem.</li>
+</ul></section></article>
+  <article class="wersja"><a class="karta" href="rovana-wersja-6.html">
     <span class="kadr" aria-hidden="true"><iframe src="rovana-wersja-6.html" title="" tabindex="-1" loading="lazy" scrolling="no"></iframe></span>
     <span class="opis"><b>Wersja 6</b><span class="btn">Otwórz<svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
   </a>
+  <section class="zmiany"><h2>Co się zmieniło</h2><p>Jasny, spokojny kierunek, w&nbsp;którym główną rolę grają zdjęcia.</p>
+<h3><time datetime="2026-12-26">26&nbsp;grudnia 2026</time></h3>
+<ul>
+<li>Nagłówek, opis i&nbsp;przyciski są teraz na przyciemnionym zdjęciu na początku strony.</li>
+<li>Na tym zdjęciu widać mniej ściany, a&nbsp;więcej podłogi.</li>
+<li>„Jak pracujemy” to teraz oś czasu z&nbsp;mniejszymi cyframi.</li>
+<li>Zaproszenie do wyceny to karta ze zdjęciem i&nbsp;zielonym panelem.</li>
+</ul>
+<h3><time datetime="2026-12-25">25&nbsp;grudnia 2026</time></h3>
+<ul>
+<li>Zdjęcie na początku strony zajmuje całą szerokość ekranu, a&nbsp;menu jest na zdjęciu.</li>
+<li>Nagłówki mają nowy krój pisma, General Sans.</li>
+<li>Nowy znak Rovana jest we wszystkich miejscach na stronie.</li>
+<li>„Co robimy” jest w&nbsp;dwóch kolumnach, a&nbsp;teksty i&nbsp;odstępy są mniejsze.</li>
+<li>W&nbsp;„Dlaczego Rovana” jest większe, pionowe zdjęcie.</li>
+<li>Stopka ma nowy układ.</li>
+<li>Zniknęły podpisy na zdjęciach i&nbsp;ozdobniki nad nagłówkami.</li>
+</ul>
+<h3><time datetime="2026-12-21">21&nbsp;grudnia 2026</time></h3>
+<ul>
+<li>Pierwsza odsłona tej wersji.</li>
+</ul></section></article>
   </div>
 </main>
 <script>
