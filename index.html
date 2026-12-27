@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rovana – projekt strony</title>
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:#F8FAF9;color:#121513;font-family:Satoshi,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1240px;margin:0 auto;padding:40px clamp(20px,5vw,72px) 72px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px;letter-spacing:.06em}
+.logo svg{height:30px;width:auto;fill:#47744A}
+h1{margin:72px 0 0;font:500 clamp(34px,4vw,52px)/1.08 'General Sans',Satoshi,sans-serif;letter-spacing:-.025em}
+.data{margin:16px 0 0;font-size:17px;color:#5E6662}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:32px;margin-top:48px}
+.karta{display:block;max-width:760px;color:inherit;text-decoration:none}
+.kadr{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;container-type:inline-size;background:#EEF1EF;border:1px solid rgba(18,21,19,.14);border-radius:6px}
+.kadr iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;transform:scale(var(--s,.5));pointer-events:none}
+.opis{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px}
+.opis b{font:500 24px/1.2 'General Sans',Satoshi,sans-serif;letter-spacing:-.015em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;background:#47744A;color:#fff;font-weight:700;font-size:15px;border-radius:6px 18px 6px 6px;transition:background .25s}
+.btn svg{width:16px;height:16px}
+.karta:hover .btn{background:#3A673E}
+.karta:focus-visible{outline:2px solid #47744A;outline-offset:6px;border-radius:6px}
+@media (max-width:600px){.w{padding-top:24px}h1{margin-top:48px}.lista{margin-top:32px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sygnet" viewBox="68 48 251 253">
+    <path d="M72 48H99a38 38 0 0 1 38 38V297a4 4 0 0 1-4 4H72a4 4 0 0 1-4-4V52a4 4 0 0 1 4-4Z"/>
+    <path d="M153 48H213a61 61 0 0 1 0 122H153a4 4 0 0 1-4-4A38 38 0 0 1 187 128H213a19 19 0 0 0 0-38H187A38 38 0 0 1 149 52a4 4 0 0 1 4-4Z"/>
+    <path d="M153 182H204A115 107 0 0 1 319 289a12 12 0 0 1-12 12H153a4 4 0 0 1-4-4V186a4 4 0 0 1 4-4Z"/>
+  </symbol></svg>
+<main class="w">
+  <div class="logo"><svg viewBox="0 0 251 253" aria-hidden="true"><use href="#sygnet"/></svg>ROVANA</div>
+  <h1>Projekt strony</h1>
+  <p class="data">Ostatnia zmiana: 27&nbsp;grudnia 2026</p>
+  <div class="lista">
+  <a class="karta" href="rovana-wersja-10.html">
+    <span class="kadr" aria-hidden="true"><iframe src="rovana-wersja-10.html" title="" tabindex="-1" loading="lazy" scrolling="no"></iframe></span>
+    <span class="opis"><b>Wersja 10</b><span class="btn">Otwórz<svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+  </a>
+  <a class="karta" href="rovana-wersja-6.html">
+    <span class="kadr" aria-hidden="true"><iframe src="rovana-wersja-6.html" title="" tabindex="-1" loading="lazy" scrolling="no"></iframe></span>
+    <span class="opis"><b>Wersja 6</b><span class="btn">Otwórz<svg viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+  </a>
+  </div>
+</main>
+<script>
+// podgląd to prawdziwa strona zmniejszona do szerokości karty
+function skala(){document.querySelectorAll('.kadr').forEach(function(k){k.style.setProperty('--s',k.clientWidth/1440)})}
+addEventListener('resize',skala);skala();
+</script>
+</body>
+</html>
