@@ -154,30 +154,47 @@ p{margin:0}
 .why-grid p{margin-top:14px;font-size:18px;line-height:1.6;max-width:44ch;text-wrap:pretty}
 .why .pic{position:absolute;top:0;right:0;bottom:0;left:calc(50% + var(--gap)/2);border-radius:0 var(--R) 0 0;background:var(--dark)}
 .why .pic img{object-position:82% 60%}
-/* wariant 2: nagłówek i odstępy jak w innych sekcjach, hasła mniejsze od nagłówka; wyróżnia ją kompozycja:
-   nagłówek u góry, atuty na dole zieleni, zdjęcie szersze (zaczyna się od 6. kolumny; --cut = ta krawędź) */
-.why-sec:has(#why-2:checked) .why-tx{padding:96px 0}
-.why-sec:has(#why-2:checked) .why-tx .h2{font-size:clamp(34px,3.2vw,50px);line-height:1.08;letter-spacing:-.025em}
-.why-sec:has(#why-2:checked) .why-grid{margin-top:56px}
-.why-sec:has(#why-2:checked) .why-grid div{padding:26px 0}
-.why-sec:has(#why-2:checked) .why-grid div:last-child{padding-bottom:0}
-.why-sec:has(#why-2:checked) .why-grid h3{font-size:clamp(25px,2.2vw,34px);line-height:1.12;letter-spacing:-.025em}
-.why-sec:has(#why-2:checked) .why-grid p{margin-top:10px;font-size:17px}
+/* warianty 2 i 3 (wspólne pismo): nagłówek i odstępy jak w innych sekcjach, hasła mniejsze od nagłówka; wyróżnia ją kompozycja:
+   nagłówek u góry, atuty na dole zieleni; w 2 zdjęcie szersze (zaczyna się od 6. kolumny; --cut = ta krawędź) */
+.why-sec:not(:has(#why-1:checked)) .why-tx{padding:96px 0}
+.why-sec:not(:has(#why-1:checked)) .why-tx .h2{font-size:clamp(34px,3.2vw,50px);line-height:1.08;letter-spacing:-.025em}
+.why-sec:not(:has(#why-1:checked)) .why-grid{margin-top:56px}
+.why-sec:not(:has(#why-1:checked)) .why-grid div{padding:26px 0}
+.why-sec:not(:has(#why-1:checked)) .why-grid div:last-child{padding-bottom:0}
+.why-sec:not(:has(#why-1:checked)) .why-grid h3{font-size:clamp(25px,2.2vw,34px);line-height:1.12;letter-spacing:-.025em}
+.why-sec:not(:has(#why-1:checked)) .why-grid p{margin-top:10px;font-size:17px}
 @media (min-width:768px){
-  .why-sec:has(#why-2:checked) .why{align-items:stretch}
-  .why-sec:has(#why-2:checked) .why-tx{display:flex;flex-direction:column;justify-content:space-between}
+  .why-sec:not(:has(#why-1:checked)) .why{align-items:stretch}
+  .why-sec:not(:has(#why-1:checked)) .why-tx{display:flex;flex-direction:column;justify-content:space-between}
 }
 @media (min-width:1025px){
   .sec.why-sec:has(#why-2:checked){--cut:calc(50% + var(--gap)/2 - (min(100%,1520px) - 2*var(--pad) + var(--gap))/12);background:linear-gradient(90deg,var(--green) calc(var(--cut) + 20px),transparent 0),linear-gradient(180deg,var(--bg) calc(var(--R) + 30px),var(--dark) 0)}
   .why-sec:has(#why-2:checked) .why-tx{grid-column:1/6;padding-right:24px}
   .why-sec:has(#why-2:checked) .why .pic{left:var(--cut)}
 }
-@media (max-width:1024px){.why-sec:has(#why-2:checked) .why-tx{padding:80px 24px 80px 0}}
+@media (max-width:1024px){.why-sec:not(:has(#why-1:checked)) .why-tx{padding:80px 24px 80px 0}}
 @media (max-width:767px){
-  .why-sec:has(#why-2:checked) .why-tx{padding:44px 0 64px}
-  .why-sec:has(#why-2:checked) .why-grid{margin-top:32px}
-  .why-sec:has(#why-2:checked) .why-grid div{padding:22px 0}
-  .why-sec:has(#why-2:checked) .why-grid h3{font-size:25px}
+  .why-sec:not(:has(#why-1:checked)) .why-tx{padding:44px 0 64px}
+  .why-sec:not(:has(#why-1:checked)) .why-grid{margin-top:32px}
+  .why-sec:not(:has(#why-1:checked)) .why-grid div{padding:22px 0}
+  .why-sec:not(:has(#why-1:checked)) .why-grid h3{font-size:25px}
+}
+/* wariant 3: cała zieleń ma duży łuk, a zdjęcie jest w niej oprawione, z równoległym łukiem (promień zieleni = zdjęcia + odstęp) */
+.sec.why-sec:has(#why-3:checked){--m:72px;background:var(--green);border-radius:0 calc(var(--R) + var(--m)) 0 0}
+.why-sec:has(#why-3:checked) .why{padding-top:var(--m);padding-bottom:var(--m)}
+.why-sec:has(#why-3:checked) .why-tx{grid-column:1/6;padding:24px 48px 0 0}
+.why-sec:has(#why-3:checked) .why .pic{position:relative;inset:auto;grid-column:6/-1;grid-row:1;border-radius:var(--r) var(--R) var(--r) var(--r);min-height:0}
+.why-sec:has(#why-3:checked) .why .pic img{position:absolute;inset:0;object-position:80% 60%}
+@media (max-width:1024px){
+  .sec.why-sec:has(#why-3:checked){--m:40px}
+  .why-sec:has(#why-3:checked) .why-tx{grid-column:1/7;padding:24px 16px 0 0}
+  .why-sec:has(#why-3:checked) .why .pic{grid-column:7/-1}
+}
+@media (max-width:767px){
+  .sec.why-sec:has(#why-3:checked){--m:20px}
+  .why-sec:has(#why-3:checked) .why{padding-bottom:0}
+  .why-sec:has(#why-3:checked) .why-tx{padding:40px 0 64px}
+  .why-sec:has(#why-3:checked) .why .pic{margin:0}
 }
 
 /* jak pracujemy: ciemny przystanek */
@@ -505,7 +522,8 @@ p{margin:0}
   <!-- przełącznik roboczy: usunąć po wyborze wariantu -->
   <div class="switch" role="radiogroup" aria-label="Wariant sekcji Dlaczego Rovana">
     <label><input type="radio" name="why" id="why-1" autocomplete="off"><span>Wariant 1</span></label>
-    <label><input type="radio" name="why" id="why-2" autocomplete="off" checked><span>Wariant 2</span></label>
+    <label><input type="radio" name="why" id="why-2" autocomplete="off"><span>Wariant 2</span></label>
+    <label><input type="radio" name="why" id="why-3" autocomplete="off" checked><span>Wariant 3</span></label>
   </div>
   <div class="w why">
     <div class="why-tx">
