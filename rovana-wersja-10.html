@@ -47,11 +47,15 @@ p{margin:0}
 .pic:hover img{transform:scale(1.025)}
 
 /* przyciski */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px 0 26px;font:700 15px/1 Satoshi,sans-serif;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;border:1px solid transparent;border-radius:var(--r) 22px var(--r) var(--r);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px 0 26px;font:700 15px/1 Satoshi,sans-serif;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;border:1px solid transparent;border-radius:var(--r) 22px var(--r) var(--r);cursor:pointer;transition:background .25s,border-color .25s,color .25s,box-shadow .3s var(--ease),transform .3s var(--ease)}
 .btn .ar{width:16px;height:16px;transition:transform .3s var(--ease)}
 .btn:hover .ar{transform:translateX(3px)}
-.btn-main{background:var(--green);color:#fff}
-.btn-main:hover{background:var(--green-h)}
+/* cienie guzików: miękkie w spoczynku, po najechaniu guzik lekko się unosi */
+.btn-main{background:var(--green);color:#fff;box-shadow:0 1px 2px rgba(20,40,24,.14),0 6px 16px -4px rgba(20,40,24,.30)}
+.btn-main:hover{background:var(--green-h);box-shadow:0 2px 4px rgba(20,40,24,.14),0 12px 24px -6px rgba(20,40,24,.38)}
+a.btn:hover,button.btn:hover{transform:translateY(-2px)}
+a.btn:active,button.btn:active{transform:none}
+.btn-main:active{box-shadow:0 1px 2px rgba(20,40,24,.2)}
 .btn-line{border-color:var(--line2);color:var(--text)}
 .btn-line:hover{border-color:var(--text)}
 .btn-ghost{border-color:var(--green);color:var(--green)}
@@ -99,8 +103,11 @@ p{margin:0}
 .hero-h p{font-size:17px;line-height:1.6;max-width:52ch;text-wrap:pretty}
 /* opis i przyciski na wspólnej osi: środek przycisków = środek opisu, niezależnie od liczby wierszy */
 .hero-h p,.hero-h .btns{align-self:center}
-.btn-light{border-color:rgba(255,255,255,.55);color:#fff}
-.btn-light:hover{border-color:#fff}
+/* na ciemnym zdjęciu cień musi być mocniejszy, inaczej go nie widać */
+.hero-h .btn-main{box-shadow:0 2px 4px rgba(0,0,0,.3),0 10px 24px -4px rgba(0,0,0,.6)}
+.hero-h .btn-main:hover{box-shadow:0 3px 6px rgba(0,0,0,.3),0 16px 32px -6px rgba(0,0,0,.7)}
+.btn-light{border-color:rgba(255,255,255,.55);color:#fff;box-shadow:0 6px 16px -4px rgba(0,0,0,.22)}
+.btn-light:hover{border-color:#fff;box-shadow:0 12px 24px -6px rgba(0,0,0,.34)}
 .hero :focus-visible{outline-color:#fff}
 
 /* sekcje */
