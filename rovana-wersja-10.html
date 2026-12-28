@@ -141,16 +141,18 @@ p{margin:0}
 .link:hover .ar{transform:translateX(3px)}
 
 /* dlaczego: pełna zieleń, duże hasła po lewej, zdjęcie na prawej połowie do krawędzi ekranu */
-.sec.why-sec{position:relative;padding:0;background:var(--green);color:#fff}
+/* zieleń tylko pod tekstem; za łukiem zdjęcia jasne tło strony, więc sekcja wyżej płynnie przechodzi w tę,
+   a niżej ciemne, jak następna sekcja (żeby pod zdjęciem nie było jasnej kreski) */
+.sec.why-sec{position:relative;padding:0;background:linear-gradient(90deg,var(--green) calc(50% + 40px),transparent 0),linear-gradient(180deg,var(--bg) calc(var(--R) + 30px),var(--dark) 0);color:#fff}
 .why{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);align-items:center;min-height:clamp(680px,56vw,900px)}
 .why-tx{grid-column:1/7;padding:88px 24px 88px 0}
-.why-tx .h2{font-size:24px;line-height:1.2;letter-spacing:-.015em}
+.why-tx .h2{font-size:clamp(28px,2.3vw,34px);line-height:1.2;letter-spacing:-.02em}
 .why-grid{margin-top:36px}
 .why-grid div{padding:34px 0;border-top:1px solid rgba(255,255,255,.34)}
 .why-grid div:last-child{padding-bottom:0}
 .why-grid h3{font-size:clamp(34px,3.7vw,60px);line-height:1.04;letter-spacing:-.035em}
 .why-grid p{margin-top:14px;font-size:18px;line-height:1.6;max-width:44ch;text-wrap:pretty}
-.why .pic{position:absolute;top:0;right:0;bottom:0;left:calc(50% + var(--gap)/2);border-radius:0 var(--R) 0 0}
+.why .pic{position:absolute;top:0;right:0;bottom:0;left:calc(50% + var(--gap)/2);border-radius:0 var(--R) 0 0;background:var(--dark)}
 .why .pic img{object-position:82% 60%}
 
 /* jak pracujemy: ciemny przystanek */
@@ -345,7 +347,8 @@ p{margin:0}
   .why{display:flex;flex-direction:column;align-items:stretch;min-height:0}
   .why .pic{position:relative;left:auto;order:-1;margin:0 calc(var(--pad)*-1);aspect-ratio:1}
   .why-tx{padding:44px 0 64px}
-  .why-tx .h2{font-size:20px}
+  .why-tx .h2{font-size:25px}
+  .sec.why-sec{background:linear-gradient(180deg,var(--bg) calc(var(--R) + 30px),var(--green) 0)}
   .why-grid{margin-top:24px}
   .why-grid div{padding:26px 0}
   .why-grid h3{font-size:clamp(30px,9vw,38px)}
