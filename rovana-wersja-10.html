@@ -441,12 +441,16 @@ a.btn:active,button.btn:active{transform:none}
 @media (max-width:1024px){.hero .switch{display:none}}
 
 .foot{position:relative}
-/* stopka, wariant 2: układ jak w 1, tylko łuk w prawym górnym rogu i znak w pełnej zieleni */
-.foot:has(#foot-2:checked){border-radius:0 var(--R) 0 0}
-.foot:has(#foot-2:checked) .foot-big .syg{color:var(--green)}
+/* stopka, warianty 2 i 3: układ jak w 1, tylko łuk w prawym górnym rogu i znak w pełnej zieleni */
+.foot:not(:has(#foot-1:checked)){border-radius:0 var(--R) 0 0}
+.foot:not(:has(#foot-1:checked)) .foot-big .syg{color:var(--green)}
 /* znak i napis dokładnie na szerokość treści (całość ma ok. 4,87 wysokości pisma) */
-.foot:has(#foot-2:checked) .foot-big{max-width:1520px;margin:0 auto;padding:0 var(--pad)}
-.foot:has(#foot-2:checked) .foot-big div{justify-content:flex-start;gap:.12em;font-size:calc((min(100vw,1520px) - 2*var(--pad))/4.87)}
+.foot:not(:has(#foot-1:checked)) .foot-big{max-width:1520px;margin:0 auto;padding:0 var(--pad)}
+.foot:not(:has(#foot-1:checked)) .foot-big div{justify-content:flex-start;gap:.12em;font-size:calc((min(100vw,1520px) - 2*var(--pad))/4.87)}
+/* wariant 3: to samo na jasnym tle, całe duże logo w zieleni */
+.foot:has(#foot-3:checked){background:var(--bg2);--d-text:var(--text);--d-muted:var(--muted);--d-line:var(--line)}
+.foot:has(#foot-3:checked) .foot-big{overflow:visible}
+.foot:has(#foot-3:checked) .foot-big div{color:var(--green);margin-bottom:max(20px,.16em)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
@@ -677,7 +681,8 @@ a.btn:active,button.btn:active{transform:none}
   <!-- przełącznik roboczy: usunąć po wyborze wariantu -->
   <div class="switch" role="radiogroup" aria-label="Wariant stopki">
     <label><input type="radio" name="foot" id="foot-1" autocomplete="off"><span>Wariant 1</span></label>
-    <label><input type="radio" name="foot" id="foot-2" autocomplete="off" checked><span>Wariant 2</span></label>
+    <label><input type="radio" name="foot" id="foot-2" autocomplete="off"><span>Wariant 2</span></label>
+    <label><input type="radio" name="foot" id="foot-3" autocomplete="off" checked><span>Wariant 3</span></label>
   </div>
   <div class="w foot-in">
     <div class="foot-col"><a href="#top" class="logo" aria-label="Rovana – strona główna"><svg class="syg" viewBox="0 0 251 253"><use href="#sygnet"/></svg><b>ROVANA</b></a><span style="max-width:300px">Loże i&nbsp;meble tapicerowane na wymiar dla lokali i&nbsp;firm.</span></div>
