@@ -447,10 +447,10 @@ a.btn:active,button.btn:active{transform:none}
 /* znak i napis dokładnie na szerokość treści (całość ma ok. 4,87 wysokości pisma) */
 .foot:not(:has(#foot-1:checked)) .foot-big{max-width:1520px;margin:0 auto;padding:0 var(--pad)}
 .foot:not(:has(#foot-1:checked)) .foot-big div{justify-content:flex-start;gap:.12em;font-size:calc((min(100vw,1520px) - 2*var(--pad))/4.87)}
-/* wariant 3: to samo na jasnym tle, całe duże logo w zieleni */
-.foot:has(#foot-3:checked){background:var(--bg2);--d-text:var(--text);--d-muted:var(--muted);--d-line:var(--line)}
-.foot:has(#foot-3:checked) .foot-big{overflow:visible}
-.foot:has(#foot-3:checked) .foot-big div{color:var(--green);margin-bottom:max(20px,.16em)}
+/* wariant 3: ciemna, z łukiem, bez dużego logo; więcej oddechu wokół kolumn */
+.foot:has(#foot-3:checked) .foot-big{display:none}
+.foot:has(#foot-3:checked) .foot-in{padding-top:104px;padding-bottom:88px}
+@media (max-width:767px){.foot:has(#foot-3:checked) .foot-in{padding-top:72px;padding-bottom:56px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
