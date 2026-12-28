@@ -441,39 +441,12 @@ a.btn:active,button.btn:active{transform:none}
 @media (max-width:1024px){.hero .switch{display:none}}
 
 .foot{position:relative}
-.foot-mid{display:contents}
-/* stopka, wariant 2: zwykły układ, a akcentem jest jeden duży sygnet, który stoi na dolnej linii; kontakt dużym pismem */
-.foot:has(#foot-2:checked){
-  display:grid;grid-template-columns:100%;border-radius:0 var(--R) 0 0;
-  .foot-in{grid-area:1/1;width:100%;grid-template-columns:repeat(12,1fr);gap:72px var(--gap);padding-top:96px;padding-bottom:64px}
-  .foot-in>.foot-col:last-child{grid-column:1/9;grid-row:1;gap:4px}
-  .foot-in>.foot-col:last-child b{margin-bottom:12px}
-  .foot-in>.foot-col:last-child a{align-self:flex-start;font:500 clamp(32px,3.6vw,54px)/1.2 "General Sans",sans-serif;letter-spacing:-.025em;color:var(--d-text);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:7px;transition:text-decoration-color .25s}
-  .foot-in>.foot-col:last-child a:hover{text-decoration-color:currentColor}
-  .foot-in>.foot-col:first-child{grid-column:1/4;grid-row:2}
-  .foot-mid .foot-col{grid-column:4/6;grid-row:2}
-  .foot-mid .foot-col+.foot-col{grid-column:6/9}
-  .logo{margin:0 0 4px}
-  .logo .syg{display:none}
-  .foot-big{grid-area:1/1;align-self:end;justify-self:center;width:100%;max-width:1520px;padding:0 var(--pad);overflow:visible;pointer-events:none}
-  .foot-big div{margin:0;gap:0;font-size:0;line-height:0;justify-content:flex-end}
-  .foot-big .syg{width:calc((100% + var(--gap))/3 - var(--gap));height:auto;color:var(--green)}
-}
-@media (max-width:1024px){.foot:has(#foot-2:checked){
-  .foot-in{gap:56px var(--gap);padding-top:80px;padding-bottom:56px}
-  .foot-mid .foot-col{grid-column:4/7}
-  .foot-mid .foot-col+.foot-col{grid-column:7/10}
-  .foot-big .syg{width:calc((100% + var(--gap))/4 - var(--gap))}
-}}
-@media (max-width:767px){.foot:has(#foot-2:checked){
-  .foot-in{grid-template-columns:1fr 1fr;gap:40px 24px;padding-top:72px;padding-bottom:36px}
-  .foot-in>.foot-col:last-child{grid-column:1/-1}
-  .foot-in>.foot-col:last-child a{font-size:30px;padding:3px 0}
-  .foot-mid .foot-col{grid-column:1}
-  .foot-mid .foot-col+.foot-col{grid-column:2}
-  .foot-in>.foot-col:first-child{grid-column:1/-1;grid-row:3;padding-right:148px;min-height:124px;justify-content:flex-end}
-  .foot-big .syg{width:124px}
-}}
+/* stopka, wariant 2: układ jak w 1, tylko łuk w prawym górnym rogu i znak w pełnej zieleni */
+.foot:has(#foot-2:checked){border-radius:0 var(--R) 0 0}
+.foot:has(#foot-2:checked) .foot-big .syg{color:var(--green)}
+/* znak i napis dokładnie na szerokość treści (całość ma ok. 4,87 wysokości pisma) */
+.foot:has(#foot-2:checked) .foot-big{max-width:1520px;margin:0 auto;padding:0 var(--pad)}
+.foot:has(#foot-2:checked) .foot-big div{justify-content:flex-start;gap:.12em;font-size:calc((min(100vw,1520px) - 2*var(--pad))/4.87)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
@@ -708,10 +681,8 @@ a.btn:active,button.btn:active{transform:none}
   </div>
   <div class="w foot-in">
     <div class="foot-col"><a href="#top" class="logo" aria-label="Rovana – strona główna"><svg class="syg" viewBox="0 0 251 253"><use href="#sygnet"/></svg><b>ROVANA</b></a><span style="max-width:300px">Loże i&nbsp;meble tapicerowane na wymiar dla lokali i&nbsp;firm.</span></div>
-    <div class="foot-mid">
     <div class="foot-col"><b>Menu</b><a href="#co">Co robimy</a><a href="#jak">Jak pracujemy</a><a href="#faq">Pytania</a><a href="#wycena">Bezpłatna wycena</a></div>
     <div class="foot-col"><b>Informacje</b><a href="#">Regulamin</a><a href="#">Polityka prywatności</a></div>
-    </div>
     <div class="foot-col"><b>Kontakt</b><a href="tel:+48000000000" style="color:var(--d-text)">[TELEFON]</a><a href="mailto:[E-MAIL]">[E-MAIL]</a></div>
   </div>
   <div class="foot-big" aria-hidden="true"><div><svg class="syg" viewBox="0 0 251 253"><use href="#sygnet"/></svg>ROVANA</div></div>
