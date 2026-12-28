@@ -400,11 +400,12 @@ p{margin:0}
 /* telefon: duży napis w stopce mieści się w całości */
 @media (max-width:767px){.foot-big div{font-size:18.5vw}}
 
-/* ---------- hero, wariant 2 (laptop i monitor): trochę niższe niż ekran, na dole widać następną sekcję ----------
+/* ---------- hero, wariant 2 (laptop i monitor): niższe od ekranu o 72px, na dole zostaje sam jasny pas ----------
+   (72px to mniej niż górny odstęp „Co robimy”, 80px, więc zdjęć z tej sekcji jeszcze nie widać)
    Zdjęcie zjeżdża o 4vw w dół (mniej podłogi), więc oparcie loży kończy się 26vw nad dolną krawędzią.
    Nagłówek maleje tylko wtedy, gdy na niskim ekranie nie zmieściłby się nad lożą (3 wiersze = 3.18 wielkości pisma). */
 @media (min-width:1025px){
-  .hero:has(#hero-2:checked) .hero-top{--up:0px;--pt:clamp(94px,94px + (88svh - 35.54vw - 110px)/4,130px);--h1:clamp(min(3vw,68px),(88svh - 26vw - 28px - var(--pt))/3.18,min(4.3vw,68px));min-height:max(min(88svh,1060px),26vw + 3.18*var(--h1) + 18px + var(--pt))}
+  .hero:has(#hero-2:checked) .hero-top{--up:0px;--ekran:(100svh - 72px);--pt:clamp(94px,94px + (var(--ekran) - 35.54vw - 110px)/4,130px);--h1:clamp(min(3vw,68px),(var(--ekran) - 26vw - 28px - var(--pt))/3.18,min(4.3vw,68px));min-height:max(min(var(--ekran),1400px),26vw + 3.18*var(--h1) + 18px + var(--pt))}
   .hero:has(#hero-2:checked) .pic img{height:calc(100% + 4vw)}
   .hero:has(#hero-2:checked) h1{font-size:var(--h1)}
   .hero:has(#hero-2:checked) .hero-h{padding-top:var(--pt);padding-bottom:44px}
