@@ -183,6 +183,29 @@ a.btn:active,button.btn:active{transform:none}
   .why-sec:has(#why-2:checked) .why-grid h3{font-size:25px}
 }
 @media (min-width:1025px){.why-sec:has(#why-2:checked) .why-tx{grid-column:1/6;padding-right:48px}}
+/* wariant 3: duże hasła jak w 1, ale nagłówek i hasła mają jedną wielkość, tę samą co nagłówki innych sekcji (.h2);
+   odróżnia je tylko jasność: nagłówek przygaszony, hasła w pełnej bieli */
+.why-sec:has(#why-3:checked) .why-tx{padding:96px 24px 96px 0}
+.why-sec:has(#why-3:checked) .why-tx .h2,.why-sec:has(#why-3:checked) .why-grid h3{font-size:clamp(34px,3.2vw,50px);line-height:1.08;letter-spacing:-.025em}
+.why-sec:has(#why-3:checked) .why-tx .h2{color:rgba(255,255,255,.68)}
+.why-sec:has(#why-3:checked) .why-grid{margin-top:48px}
+.why-sec:has(#why-3:checked) .why-grid div{padding:30px 0}
+.why-sec:has(#why-3:checked) .why-grid div:last-child{padding-bottom:0}
+.why-sec:has(#why-3:checked) .why-grid p{margin-top:12px;font-size:17px}
+@media (min-width:768px){
+  .why-sec:has(#why-3:checked) .why{align-items:stretch}
+  .why-sec:has(#why-3:checked) .why-tx{display:flex;flex-direction:column;justify-content:space-between}
+}
+@media (max-width:1024px){
+  .why-sec:has(#why-3:checked) .why-tx{padding:80px 24px 80px 0}
+  .why-sec:has(#why-3:checked) .why-grid h3{text-wrap:balance}
+}
+@media (max-width:767px){
+  .why-sec:has(#why-3:checked) .why-tx{padding:44px 0 64px}
+  .why-sec:has(#why-3:checked) .why-grid{margin-top:32px}
+  .why-sec:has(#why-3:checked) .why-grid div{padding:26px 0}
+  .why-sec:has(#why-3:checked) .why-tx .h2,.why-sec:has(#why-3:checked) .why-grid h3{font-size:min(34px,8.8vw)}
+}
 
 /* jak pracujemy: ciemny przystanek */
 .dark{background:var(--dark);color:var(--d-text)}
@@ -499,7 +522,8 @@ a.btn:active,button.btn:active{transform:none}
   <!-- przełącznik roboczy: usunąć po wyborze wariantu -->
   <div class="switch" role="radiogroup" aria-label="Wariant sekcji Dlaczego Rovana">
     <label><input type="radio" name="why" id="why-1" autocomplete="off"><span>Wariant 1</span></label>
-    <label><input type="radio" name="why" id="why-2" autocomplete="off" checked><span>Wariant 2</span></label>
+    <label><input type="radio" name="why" id="why-2" autocomplete="off"><span>Wariant 2</span></label>
+    <label><input type="radio" name="why" id="why-3" autocomplete="off" checked><span>Wariant 3</span></label>
   </div>
   <div class="w why">
     <div class="why-tx">
