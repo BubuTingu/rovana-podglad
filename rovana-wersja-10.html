@@ -106,8 +106,9 @@ a.btn:active,button.btn:active{transform:none}
 /* na ciemnym zdjęciu cień musi być mocniejszy, inaczej go nie widać */
 .hero-h .btn-main{box-shadow:0 2px 4px rgba(0,0,0,.3),0 10px 24px -4px rgba(0,0,0,.6)}
 .hero-h .btn-main:hover{box-shadow:0 3px 6px rgba(0,0,0,.3),0 16px 32px -6px rgba(0,0,0,.7)}
-.btn-light{border-color:rgba(255,255,255,.55);color:#fff;box-shadow:0 6px 16px -4px rgba(0,0,0,.22)}
-.btn-light:hover{border-color:#fff;box-shadow:0 12px 24px -6px rgba(0,0,0,.34)}
+/* drugi guzik: wszędzie bez obrysu, sam podkreślony tekst */
+.btn-light{margin-left:16px;padding:0;border:0;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:7px;transition:text-decoration-color .25s,transform .3s var(--ease)}
+.btn-light:hover{text-decoration-color:#fff}
 .hero :focus-visible{outline-color:#fff}
 
 /* sekcje */
@@ -323,8 +324,9 @@ a.btn:active,button.btn:active{transform:none}
   .hero-h p{font-size:16px}
   .hero-h .btns{margin-top:22px}
   .hero h1{font-size:min(38px,calc((100vw - 2 * var(--pad)) / 10.6))}
-  .btns{flex-direction:column;width:100%;gap:10px}
+  .btns{flex-direction:column;width:100%;gap:6px}
   .btns .btn{width:100%;min-height:54px}
+  .btns .btn-light{align-self:center;width:auto;min-height:48px;margin:0;padding:0 12px}
   .sec{padding:64px 0}
   #co{padding-top:44px}
   .co,.co-a,.co-b{display:block}
@@ -446,19 +448,19 @@ a.btn:active,button.btn:active{transform:none}
   .next li:first-child .n{top:0}
 }
 
-/* hero na telefonie, wariant 2: na zdjęciu tylko nagłówek, loża i dwa guziki, opis pod zdjęciem na jasnym tle */
+/* hero na telefonie, wariant 2: opis zaraz pod nagłówkiem, niżej odsłonięta loża, guziki na dole */
 .hero .switch{display:none}
 @media (max-width:767px){
   .hero .switch{display:flex;top:70px;right:var(--pad)}
   .hero:has(#hero-2:checked){
-    .hero-top{min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:max(560px,100svh - 56px) auto;padding:0 var(--pad)}
+    .hero-top{min-height:max(660px,100svh);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;padding:0 var(--pad)}
     .hero-h{display:contents}
-    .pic{grid-area:1/1/2/2;inset:0 calc(var(--pad) * -1)}
-    .pic img{height:calc(100% - 140px)}
-    .pic:after{background:linear-gradient(0deg,#121512 140px,rgba(18,21,18,0) 260px),linear-gradient(180deg,rgba(14,17,15,.4),rgba(14,17,15,.1))}
+    .pic{grid-area:1/1/4/2;inset:0 calc(var(--pad) * -1)}
+    .pic img{height:calc(100% - clamp(50px,100svh - 610px,140px))} /* na niskim ekranie loża schodzi niżej, żeby opis na nią nie nachodził */
+    .pic:after{background:linear-gradient(0deg,#121512 141px,rgba(18,21,18,0) 255px),linear-gradient(180deg,rgba(14,17,15,.4),rgba(14,17,15,.1))}
     h1{position:relative;grid-area:1/1;margin-top:124px;font-size:min(34px,calc((100vw - 2 * var(--pad)) / 11.6));line-height:1.14;color:#fff}
-    .btns{position:relative;grid-area:1/1;align-self:end;flex-direction:column;align-items:stretch;gap:10px;margin:0 0 26px}
-    .hero-h p{grid-area:2/1;padding:44px 0 0;font-size:18px;color:var(--soft)}
+    .btns{position:relative;grid-area:3/1;align-self:end;flex-direction:column;align-items:stretch;margin:0 0 26px}
+    .hero-h p{position:relative;grid-area:2/1;align-self:start;margin:16px 0 0;padding:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.86)}
   }
 }
 
