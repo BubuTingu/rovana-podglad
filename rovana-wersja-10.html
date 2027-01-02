@@ -157,14 +157,13 @@ a.btn:active,button.btn:active{transform:none}
 
 /* jak pracujemy: ciemny przystanek */
 .dark{background:var(--dark);color:var(--d-text)}
-/* oś czasu: cyfra nad kropką, kropki na wspólnej linii; poziomo, a na wąskim ekranie pionowo */
-.steps{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
-.steps li{position:relative;padding-right:40px}
-.steps li:last-child{padding-right:0}
-.steps li:not(:last-child):before{content:"";position:absolute;left:0;right:0;top:43px;height:2px;background:var(--green)}
-.steps li:after{content:"";position:absolute;left:0;top:37px;width:14px;height:14px;border-radius:50%;background:var(--green)}
-.num{display:block;font-weight:700;font-size:20px;line-height:20px}
-.steps h3{font-size:21px;margin-top:59px;letter-spacing:-.015em}
+/* oś czasu: jedna linia z kropkami nad krokami, na końcu łuk z sygnetu; od 900 w dół linia jest po prawej i łukiem zamyka listę od dołu */
+.steps{position:relative;list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.steps:before{content:"";position:absolute;inset:0 0 auto;height:112px;border:solid var(--green);border-width:2px 2px 0 0;border-top-right-radius:72px;clip-path:inset(0 0 1.5px 1.5px)}
+.steps li{position:relative;padding:32px 40px 0 0}
+.steps li:after{content:"";position:absolute;left:0;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--green)}
+.num{display:block;font:500 36px/1 "General Sans",sans-serif;letter-spacing:-.03em}
+.steps h3{font-size:22px;margin-top:28px;letter-spacing:-.015em}
 .steps p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--d-muted);text-wrap:pretty}
 
 /* pytania */
@@ -294,12 +293,15 @@ a.btn:active,button.btn:active{transform:none}
   .hero .pic:after{background:linear-gradient(0deg,#121512 110px,rgba(18,21,18,.6) 210px,rgba(18,21,18,0) 330px),linear-gradient(180deg,rgba(14,17,15,.42),rgba(14,17,15,.2))}
   .hero-h{grid-template-columns:1fr;grid-template-rows:1fr auto auto;padding-bottom:60px}
   .hero-h .btns{margin-top:28px}
-  .steps{grid-template-columns:1fr;margin-top:44px}
-  .steps li,.steps li:last-child{padding:0 0 40px 40px}
-  .steps li:last-child{padding-bottom:0}
-  .steps li:not(:last-child):before{left:6px;right:auto;top:10px;bottom:-10px;width:2px;height:auto}
-  .steps li:after{top:3px}
-  .steps h3{margin-top:12px}
+  .steps{grid-template-columns:1fr;margin-top:36px;max-width:560px}
+  .steps:before{display:none}
+  .steps li{padding:0 56px 40px}
+  .steps li:before{content:"";position:absolute;inset:0 0 0 auto;box-sizing:border-box;width:2px;border:solid var(--green);border-width:0 2px 0 0}
+  .steps li:first-child:before{top:12px}
+  .steps li:last-child:before{top:-2px;width:100%;border-width:0 2px 2px 0;border-radius:0 0 56px;clip-path:inset(1.5px 0 0 1.5px)}
+  .steps li:after{left:auto;right:-6px;top:5px}
+  .num{position:absolute;left:0;top:-3px;font-size:30px}
+  .steps h3{margin-top:0}
   .steps p{margin-top:6px;max-width:52ch}
   /* wąsko: zdjęcie u góry, zielony panel nachodzi na nie od dołu */
   .cta{display:block;min-height:0;padding:0}
@@ -344,9 +346,11 @@ a.btn:active,button.btn:active{transform:none}
   .sec.why-sec{background:linear-gradient(180deg,var(--bg) calc(var(--R) + 30px),var(--green) 0)}
   .why-grid{margin-top:32px}
   .why-grid div{padding:26px 0}
+  .steps{margin-top:32px}
+  .steps li{padding:0 32px 34px 44px}
+  .steps li:last-child{padding-bottom:40px}
+  .num{font-size:26px;top:-2px}
   .steps h3{font-size:20px}
-  .steps{margin-top:36px}
-  .steps li:not(:last-child){padding-bottom:32px}
   .q summary{font-size:18px;padding:20px 0}
   .q p{padding:0 0 24px}
   .cta-sec{padding-bottom:64px}
@@ -364,7 +368,7 @@ a.btn:active,button.btn:active{transform:none}
 }
 
 /* przełącznik roboczy wariantów (sam CSS, działa też w podglądzie bez skryptów), do usunięcia po wyborze */
-#jak,.wyc{position:relative}
+.wyc{position:relative}
 .switch{position:absolute;z-index:2;top:22px;right:max(var(--pad),calc((100% - 1520px)/2 + var(--pad)));display:flex;gap:4px;padding:4px;background:var(--white);border:1px solid var(--line);border-radius:var(--r)}
 .switch label{position:relative;cursor:pointer}
 .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -373,41 +377,6 @@ a.btn:active,button.btn:active{transform:none}
 .switch input:focus-visible+span{outline:2px solid var(--green);outline-offset:2px}
 @media (max-width:1024px){.switch{top:9px}}
 @media (max-width:767px){.switch span{padding:9px}}
-
-/* jak pracujemy, wariant 2: ciągła linia z kropkami pod tekstem, na końcu łukiem schodzi do następnej sekcji;
-   w pionie linia obrysowuje listę: górą, łukiem i w dół po prawej */
-#jak:has(:is(#jak-2,#jak-4):checked){
-  .steps{position:relative;margin-top:52px}
-  .steps:before{content:"";position:absolute;inset:100% 0 auto 0;height:96px;border:solid var(--green);border-width:2px 2px 0 0;border-top-right-radius:72px;clip-path:inset(0 0 2px 1.5px)}
-  .steps li,.steps li:last-child{padding:0 40px 44px 0}
-  .steps li:before,.steps li:not(:last-child):before{display:none}
-  .steps li:after{top:auto;bottom:-8px;left:0}
-  .num{display:block;font:500 40px/1 "General Sans",sans-serif;letter-spacing:-.03em}
-  .steps h3{margin-top:24px;font-size:22px}
-}
-@media (max-width:1024px){#jak:has(:is(#jak-2,#jak-4):checked){
-  .steps{margin-top:36px;max-width:560px}
-  .steps:before{display:none}
-  .steps li{padding:0 56px 40px 56px}
-  .steps li:first-child{padding-top:48px}
-  .steps li:last-child{padding:0 56px 0 56px}
-  .steps li:before,.steps li:not(:last-child):before{content:"";display:block;position:absolute;inset:0 0 0 auto;box-sizing:border-box;width:2px;height:auto;background:none;border:solid var(--green);border-width:0 2px 0 0}
-  .steps li:first-child:before{width:100%;bottom:-2px;border-width:2px 2px 0 0;border-top-right-radius:56px;clip-path:inset(0 0 1.5px 1.5px)}
-  .steps li:last-child:before{bottom:auto;height:12px}
-  .steps li:after{left:auto;right:-6px;top:5px;bottom:auto}
-  .steps li:first-child:after{top:53px}
-  .num{position:absolute;left:0;top:-3px;font-size:30px}
-  .steps li:first-child .num{top:45px}
-  .steps h3{margin-top:0}
-}}
-@media (max-width:767px){#jak:has(:is(#jak-2,#jak-4):checked){
-  .steps{margin-top:32px}
-  .steps li{padding:0 32px 34px 44px}
-  .steps li:last-child{padding:0 32px 0 44px}
-  .num{font-size:26px;top:-2px}
-  .steps li:first-child .num{top:46px}
-  .steps h3{font-size:20px}
-}}
 
 /* strona wyceny: opakowanie .wyc-tx działa tylko w wariancie 2 */
 .wyc-tx{display:contents}
@@ -444,39 +413,7 @@ a.btn:active,button.btn:active{transform:none}
   .contact{padding:24px;border-top-right-radius:48px}
 }}
 
-/* wariant 3, pomiędzy 1 i 2: jedna ciągła linia z kropkami, a łuk z sygnetu tylko raz (na komputerze na końcu, w pionie na początku) */
-#jak:has(#jak-3:checked){
-  .steps{position:relative;margin-top:64px}
-  .steps:before{content:"";position:absolute;inset:0 0 auto 0;height:112px;border:solid var(--green);border-width:2px 2px 0 0;border-top-right-radius:72px;clip-path:inset(0 0 1.5px 0)}
-  .steps li,.steps li:last-child{padding:32px 40px 0 0}
-  .steps li:before,.steps li:not(:last-child):before{display:none}
-  .steps li:after{top:-6px;left:0}
-  .num{display:block;font:500 36px/1 "General Sans",sans-serif;letter-spacing:-.03em}
-  .steps h3{margin-top:28px;font-size:22px}
-}
-@media (max-width:1024px){#jak:has(#jak-3:checked){
-  .steps{margin-top:44px}
-  .steps:before{display:none}
-  .steps li{padding:0 0 48px 96px}
-  .steps li:last-child{padding:0 0 0 96px}
-  .steps li:before,.steps li:not(:last-child):before{content:"";display:block;position:absolute;inset:0 auto 0 0;width:68px;height:auto;background:none;border:solid var(--green);border-width:0 2px 0 0;border-radius:0}
-  .steps li:first-child:before{border-width:2px 2px 0 0;border-top-right-radius:30px;bottom:-2px;clip-path:inset(0 0 1.5px 1.5px)}
-  .steps li:last-child:before{bottom:auto;height:32px}
-  .steps li:after{left:62px;top:25px}
-  .num{position:absolute;left:0;top:17px;font-size:30px}
-  .steps h3{margin-top:0;padding-top:20px}
-}}
-@media (max-width:767px){#jak:has(#jak-3:checked){
-  .steps{margin-top:36px}
-  .steps li{padding:0 0 36px 76px}
-  .steps li:last-child{padding:0 0 0 76px}
-  .steps li:before,.steps li:not(:last-child):before{width:50px}
-  .steps li:first-child:before{border-top-right-radius:24px}
-  .steps li:last-child:before{height:27px}
-  .steps li:after{left:44px;top:20px}
-  .num{font-size:26px;top:14px}
-  .steps h3{font-size:20px;padding-top:16px}
-}}
+/* wariant 3: linia z kropkami między numerem a tekstem, zaczyna się łukiem */
 .wyc:has(#wyc-3:checked){
   .next li{padding-left:76px}
   .next li:before{border-width:0 2px 0 0;border-radius:0;clip-path:none}
@@ -500,21 +437,7 @@ a.btn:active,button.btn:active{transform:none}
   .next li>span:last-child{padding-top:0}
 }
 
-/* wariant 4: jak 2, ale linia po zakręcie idzie do góry; w pionie schodzi po prawej i zamyka listę łukiem od dołu */
-#jak:has(#jak-4:checked){
-  .steps:before{inset:0 0 -2px;height:auto;border-width:0 2px 2px 0;border-radius:0 0 72px;clip-path:inset(1.5px 0 0 1.5px)}
-}
-@media (max-width:1024px){#jak:has(#jak-4:checked){
-  .steps li:first-child{padding-top:0}
-  .steps li:last-child{padding-bottom:40px}
-  .steps li:first-child:before{top:12px;bottom:0;width:2px;border-width:0 2px 0 0;border-radius:0;clip-path:none}
-  .steps li:last-child:before{top:-2px;bottom:0;width:100%;height:auto;border-width:0 2px 2px 0;border-radius:0 0 56px;clip-path:inset(1.5px 0 0 1.5px)}
-  .steps li:first-child:after{top:5px}
-  .steps li:first-child .num{top:-3px}
-}}
-@media (max-width:767px){#jak:has(#jak-4:checked){
-  .steps li:first-child .num{top:-2px}
-}}
+/* wariant 4: jak 2, ale łuk zamyka listę od dołu */
 .wyc:has(#wyc-4:checked){
   .next li:first-child{padding-top:0}
   .next li:last-child{padding-bottom:36px}
@@ -617,13 +540,6 @@ a.btn:active,button.btn:active{transform:none}
 </section>
 
 <section class="sec dark" id="jak">
-  <!-- przełącznik roboczy: usunąć po wyborze wariantu -->
-  <div class="switch" role="radiogroup" aria-label="Wariant sekcji Jak pracujemy">
-    <label><input type="radio" name="jak" id="jak-1" autocomplete="off"><span>Wariant 1</span></label>
-    <label><input type="radio" name="jak" id="jak-2" autocomplete="off"><span>Wariant 2</span></label>
-    <label><input type="radio" name="jak" id="jak-3" autocomplete="off"><span>Wariant 3</span></label>
-    <label><input type="radio" name="jak" id="jak-4" autocomplete="off" checked><span>Wariant 4</span></label>
-  </div>
   <div class="w">
     <div>
       <h2 class="h2">Jak pracujemy</h2>
