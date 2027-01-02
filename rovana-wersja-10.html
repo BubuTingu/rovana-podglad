@@ -715,13 +715,18 @@ a.btn:active,button.btn:active{transform:none}
 (function(){
   var home=document.getElementById('v-home'), wyc=document.getElementById('v-wycena');
   var titles={home:document.title,wyc:'Bezpłatna wycena – loże i meble tapicerowane | Rovana'};
+  function doGory(){window.scrollTo({top:0,left:0,behavior:'instant'});}
+  // po otwarciu albo odświeżeniu strona zawsze zaczyna się od samej góry strony głównej (link #wycena otwiera podstronę)
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  if(location.hash && location.hash!=='#wycena') history.replaceState(null,'',location.pathname+location.search);
+  window.addEventListener('load',doGory);
   function route(){
-    var h=location.hash, isW=(h==='#wycena');
+    var h=location.hash, isW=(h==='#wycena'), zPodstrony=home.hidden;
     home.hidden=isW; wyc.hidden=!isW;
     document.title=isW?titles.wyc:titles.home;
     document.querySelectorAll('.top').forEach(function(t){t.classList.remove('open')});
     var tgt=isW?null:(h&&h.length>1?document.getElementById(h.slice(1)):null);
-    if(tgt){requestAnimationFrame(function(){tgt.scrollIntoView()});}else{window.scrollTo(0,0);}
+    if(tgt&&!(zPodstrony&&h==='#top')){requestAnimationFrame(function(){tgt.scrollIntoView()});}else{doGory();}
     reveal(); onScroll();
   }
   // menu na telefonie
