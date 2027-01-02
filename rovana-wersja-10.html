@@ -404,7 +404,7 @@ a.btn:active,button.btn:active{transform:none}
 .wyc .switch{top:16px;right:var(--pad)}
 @media (max-width:767px){.wyc:has(.switch){padding-top:76px}}
 /* wariant 2: jasny układ jak w 1, ale kontakt na zielono, a kroki na linii z łukiem; do 1024 formularz stoi przed krokami */
-.wyc:has(#wyc-2:checked){
+.wyc:has(:is(#wyc-2,#wyc-3):checked){
   grid-template-rows:auto 1fr;row-gap:48px;
   .wyc-info{display:contents}
   .wyc-tx{display:flex;flex-direction:column;gap:32px;grid-column:1;grid-row:1}
@@ -423,16 +423,58 @@ a.btn:active,button.btn:active{transform:none}
   .next .n{position:absolute;left:0;top:16px;font:500 28px/1 "General Sans",sans-serif;letter-spacing:-.03em}
   .next li>span:last-child{display:block;padding-top:14px}
 }
-@media (max-width:1024px){.wyc:has(#wyc-2:checked){
+@media (max-width:1024px){.wyc:has(:is(#wyc-2,#wyc-3):checked){
   grid-template-rows:none;row-gap:40px;
   #box{grid-column:1;grid-row:2}
   .wyc-next{grid-row:3;margin-top:16px}
 }}
-@media (max-width:767px){.wyc:has(#wyc-2:checked){
+@media (max-width:767px){.wyc:has(:is(#wyc-2,#wyc-3):checked){
   row-gap:28px;
   .wyc-tx{gap:24px}
   .contact{padding:24px;border-top-right-radius:48px}
 }}
+
+/* wariant 3, pomiędzy 1 i 2: jedna ciągła linia z kropkami, a łuk z sygnetu tylko raz (na komputerze na końcu, w pionie na początku) */
+#jak:has(#jak-3:checked){
+  .steps{position:relative;margin-top:64px}
+  .steps:before{content:"";position:absolute;inset:0 0 auto 0;height:112px;border:solid var(--green);border-width:2px 2px 0 0;border-top-right-radius:72px;clip-path:inset(0 0 1.5px 0)}
+  .steps li,.steps li:last-child{padding:32px 40px 0 0}
+  .steps li:before,.steps li:not(:last-child):before{display:none}
+  .steps li:after{top:-6px;left:0}
+  .num{display:block;font:500 36px/1 "General Sans",sans-serif;letter-spacing:-.03em}
+  .steps h3{margin-top:28px;font-size:22px}
+}
+@media (max-width:1024px){#jak:has(#jak-3:checked){
+  .steps{margin-top:44px}
+  .steps:before{display:none}
+  .steps li{padding:0 0 48px 96px}
+  .steps li:last-child{padding:0 0 0 96px}
+  .steps li:before,.steps li:not(:last-child):before{content:"";display:block;position:absolute;inset:0 auto 0 0;width:68px;height:auto;background:none;border:solid var(--green);border-width:0 2px 0 0;border-radius:0}
+  .steps li:first-child:before{border-width:2px 2px 0 0;border-top-right-radius:30px;bottom:-2px;clip-path:inset(0 0 1.5px 1.5px)}
+  .steps li:last-child:before{bottom:auto;height:32px}
+  .steps li:after{left:62px;top:25px}
+  .num{position:absolute;left:0;top:17px;font-size:30px}
+  .steps h3{margin-top:0;padding-top:20px}
+}}
+@media (max-width:767px){#jak:has(#jak-3:checked){
+  .steps{margin-top:36px}
+  .steps li{padding:0 0 36px 76px}
+  .steps li:last-child{padding:0 0 0 76px}
+  .steps li:before,.steps li:not(:last-child):before{width:50px}
+  .steps li:first-child:before{border-top-right-radius:24px}
+  .steps li:last-child:before{height:27px}
+  .steps li:after{left:44px;top:20px}
+  .num{font-size:26px;top:14px}
+  .steps h3{font-size:20px;padding-top:16px}
+}}
+.wyc:has(#wyc-3:checked){
+  .next li{padding-left:76px}
+  .next li:before{border-width:0 2px 0 0;border-radius:0;clip-path:none}
+  .next li:first-child:before{border-width:2px 2px 0 0;border-top-right-radius:24px;bottom:-2px;clip-path:inset(0 0 1.5px 1.5px)}
+  .next li:last-child:before{bottom:auto;height:27px}
+  .next li:after{content:"";position:absolute;left:44px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--green)}
+  .next .n{top:14px;font-size:26px}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
@@ -530,7 +572,8 @@ a.btn:active,button.btn:active{transform:none}
   <!-- przełącznik roboczy: usunąć po wyborze wariantu -->
   <div class="switch" role="radiogroup" aria-label="Wariant sekcji Jak pracujemy">
     <label><input type="radio" name="jak" id="jak-1" autocomplete="off"><span>Wariant 1</span></label>
-    <label><input type="radio" name="jak" id="jak-2" autocomplete="off" checked><span>Wariant 2</span></label>
+    <label><input type="radio" name="jak" id="jak-2" autocomplete="off"><span>Wariant 2</span></label>
+    <label><input type="radio" name="jak" id="jak-3" autocomplete="off" checked><span>Wariant 3</span></label>
   </div>
   <div class="w">
     <div>
@@ -593,7 +636,8 @@ a.btn:active,button.btn:active{transform:none}
   <!-- przełącznik roboczy: usunąć po wyborze wariantu -->
   <div class="switch" role="radiogroup" aria-label="Wariant strony z wyceną">
     <label><input type="radio" name="wyc" id="wyc-1" autocomplete="off"><span>Wariant 1</span></label>
-    <label><input type="radio" name="wyc" id="wyc-2" autocomplete="off" checked><span>Wariant 2</span></label>
+    <label><input type="radio" name="wyc" id="wyc-2" autocomplete="off"><span>Wariant 2</span></label>
+    <label><input type="radio" name="wyc" id="wyc-3" autocomplete="off" checked><span>Wariant 3</span></label>
   </div>
   <div class="wyc-info">
     <div class="wyc-tx">
