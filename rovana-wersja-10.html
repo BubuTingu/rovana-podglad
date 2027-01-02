@@ -340,11 +340,11 @@ a.btn:active,button.btn:active{transform:none}
   .co-b{margin-top:48px}
   .cap{padding-top:20px}
   .why{display:flex;flex-direction:column;align-items:stretch;min-height:0}
-  .why .pic{position:relative;left:auto;order:-1;margin:0;aspect-ratio:1;background:none;border-radius:var(--r) var(--R) var(--r) var(--r)}
-  .why-tx{display:block;padding:40px 0 0}
+  .why .pic{position:relative;left:auto;order:-1;margin:0 calc(var(--pad)*-1);aspect-ratio:1}
+  .why-tx{display:block;padding:44px 0 64px}
   .why-tx .h2,.why-grid h3{font-size:min(34px,8.8vw)}
-  /* zdjęcie ma szerokość treści (jak pytania), więc zieleń jest pod całą sekcją */
-  .sec.why-sec{padding:64px 0;background:var(--green)}
+  /* jak na komputerze: zdjęcie dochodzi do krawędzi ekranu i styka się z zielenią, a za łukiem widać jasne tło strony */
+  .sec.why-sec{background:linear-gradient(180deg,var(--bg) calc(var(--R) + 30px),var(--green) 0)}
   .why-grid{margin-top:32px}
   .why-grid div{padding:26px 0}
   .steps{margin-top:32px;max-width:none}
