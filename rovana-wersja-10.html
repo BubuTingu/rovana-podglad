@@ -446,7 +446,7 @@ a.btn:active,button.btn:active{transform:none}
   .next li:first-child .n{top:0}
 }
 
-/* hero na telefonie, wariant 2: na zdjęciu tylko nagłówek, loża i guzik; drugi guzik jako link, opis pod zdjęciem na jasnym tle */
+/* hero na telefonie, wariant 2: na zdjęciu tylko nagłówek, loża i dwa guziki, opis pod zdjęciem na jasnym tle */
 .hero .switch{display:none}
 @media (max-width:767px){
   .hero .switch{display:flex;top:70px;right:var(--pad)}
@@ -454,11 +454,10 @@ a.btn:active,button.btn:active{transform:none}
     .hero-top{min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:max(560px,100svh - 56px) auto;padding:0 var(--pad)}
     .hero-h{display:contents}
     .pic{grid-area:1/1/2/2;inset:0 calc(var(--pad) * -1)}
-    .pic img{height:calc(100% - 130px)}
-    .pic:after{background:linear-gradient(0deg,#121512 130px,rgba(18,21,18,0) 250px),linear-gradient(180deg,rgba(14,17,15,.4),rgba(14,17,15,.1))}
+    .pic img{height:calc(100% - 140px)}
+    .pic:after{background:linear-gradient(0deg,#121512 140px,rgba(18,21,18,0) 260px),linear-gradient(180deg,rgba(14,17,15,.4),rgba(14,17,15,.1))}
     h1{position:relative;grid-area:1/1;margin-top:124px;font-size:min(34px,calc((100vw - 2 * var(--pad)) / 11.6));line-height:1.14;color:#fff}
-    .btns{position:relative;grid-area:1/1;align-self:end;flex-direction:column;align-items:stretch;gap:6px;margin:0 0 26px}
-    .btn-light{align-self:center;min-height:48px;padding:0 12px;border:0;box-shadow:none;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:7px}
+    .btns{position:relative;grid-area:1/1;align-self:end;flex-direction:column;align-items:stretch;gap:10px;margin:0 0 26px}
     .hero-h p{grid-area:2/1;padding:44px 0 0;font-size:18px;color:var(--soft)}
   }
 }
