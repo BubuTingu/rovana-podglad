@@ -383,7 +383,7 @@ a.btn:active,button.btn:active{transform:none}
 .wyc .switch{top:16px;right:var(--pad)}
 @media (max-width:767px){.wyc:has(.switch){padding-top:76px}}
 /* wariant 2: jasny układ jak w 1, ale kontakt na zielono, a kroki na linii z łukiem; do 1024 formularz stoi przed krokami */
-.wyc:has(:is(#wyc-2,#wyc-3,#wyc-4):checked){
+.wyc:has(:is(#wyc-2,#wyc-3,#wyc-4,#wyc-5):checked){
   grid-template-rows:auto 1fr;row-gap:48px;
   .wyc-info{display:contents}
   .wyc-tx{display:flex;flex-direction:column;gap:32px;grid-column:1;grid-row:1}
@@ -402,12 +402,12 @@ a.btn:active,button.btn:active{transform:none}
   .next .n{position:absolute;left:0;top:16px;font:500 28px/1 "General Sans",sans-serif;letter-spacing:-.03em}
   .next li>span:last-child{display:block;padding-top:14px}
 }
-@media (max-width:1024px){.wyc:has(:is(#wyc-2,#wyc-3,#wyc-4):checked){
+@media (max-width:1024px){.wyc:has(:is(#wyc-2,#wyc-3,#wyc-4,#wyc-5):checked){
   grid-template-rows:none;row-gap:40px;
   #box{grid-column:1;grid-row:2}
   .wyc-next{grid-row:3;margin-top:16px}
 }}
-@media (max-width:767px){.wyc:has(:is(#wyc-2,#wyc-3,#wyc-4):checked){
+@media (max-width:767px){.wyc:has(:is(#wyc-2,#wyc-3,#wyc-4,#wyc-5):checked){
   row-gap:28px;
   .wyc-tx{gap:24px}
   .contact{padding:24px;border-top-right-radius:48px}
@@ -463,6 +463,17 @@ a.btn:active,button.btn:active{transform:none}
     .hero-h p{grid-area:2/1;padding:44px 0 0;font-size:18px;color:var(--soft)}
   }
 }
+
+/* strona wyceny, wariant 5: jak 3, ale linia biegnie po lewej, a do każdego kroku odchodzi od niej łuk z kropką */
+.wyc:has(#wyc-5:checked){
+  .next li{padding-left:82px}
+  .next li:before{inset:0 auto 0 0;box-sizing:border-box;width:2px;border-width:0 0 0 2px;border-radius:0;clip-path:none}
+  .next li:last-child:before{display:none}
+  .next li:after{content:"";position:absolute;left:25px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--green)}
+  .next .n{left:52px;top:14px;font-size:26px}
+  .next .n:before{content:"";position:absolute;left:-52px;top:-16px;box-sizing:border-box;width:32px;height:30px;border:solid var(--green);border-width:0 0 2px 2px;border-bottom-left-radius:20px;clip-path:inset(1.5px 1.5px 0 0)}
+}
+@media (max-width:767px){.wyc .switch span{padding:9px 5px;font-size:12px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
@@ -625,7 +636,8 @@ a.btn:active,button.btn:active{transform:none}
     <label><input type="radio" name="wyc" id="wyc-1" autocomplete="off"><span>Wariant 1</span></label>
     <label><input type="radio" name="wyc" id="wyc-2" autocomplete="off"><span>Wariant 2</span></label>
     <label><input type="radio" name="wyc" id="wyc-3" autocomplete="off"><span>Wariant 3</span></label>
-    <label><input type="radio" name="wyc" id="wyc-4" autocomplete="off" checked><span>Wariant 4</span></label>
+    <label><input type="radio" name="wyc" id="wyc-4" autocomplete="off"><span>Wariant 4</span></label>
+    <label><input type="radio" name="wyc" id="wyc-5" autocomplete="off" checked><span>Wariant 5</span></label>
   </div>
   <div class="wyc-info">
     <div class="wyc-tx">
