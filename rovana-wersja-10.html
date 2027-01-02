@@ -373,35 +373,37 @@ a.btn:active,button.btn:active{transform:none}
 .switch input:focus-visible+span{outline:2px solid var(--green);outline-offset:2px}
 @media (max-width:1024px){.switch{top:9px}}
 
-/* jak pracujemy, wariant 2: linia kroków jak w 1, ale numery stoją na niej w zielonych znaczkach z łukiem */
+/* jak pracujemy, wariant 2: linia rysuje łuk z sygnetu nad każdym krokiem, numer stoi pod łukiem */
 #jak:has(#jak-2:checked){
-  .steps{margin-top:60px}
+  .steps{margin-top:60px;column-gap:24px}
+  .steps li,.steps li:last-child{padding:30px 24px 0 0}
   .steps li:after{display:none}
-  .steps li:not(:last-child):before{top:27px;bottom:auto;left:72px;right:16px;width:auto;height:2px}
-  .num{display:grid;place-items:center;width:56px;height:56px;background:var(--green);color:#fff;border-radius:var(--r) 24px var(--r) var(--r);font:500 24px/1 "General Sans",sans-serif}
-  .steps h3{margin-top:32px;font-size:22px}
+  .steps li:before,.steps li:not(:last-child):before{content:"";position:absolute;inset:0 0 auto 0;width:auto;height:112px;background:none;border:solid var(--green);border-width:2px 2px 0 0;clip-path:inset(0 0 1.5px 1.5px);border-top-right-radius:72px}
+  .num{display:block;font:500 48px/1 "General Sans",sans-serif;letter-spacing:-.03em}
+  .steps h3{margin-top:46px;font-size:22px}
 }
 @media (max-width:1024px){#jak:has(#jak-2:checked){
   .steps{margin-top:44px}
-  .steps li{padding:0 0 44px 80px;min-height:56px}
-  .steps li:last-child{padding-bottom:0}
-  .steps li:not(:last-child):before{top:68px;bottom:12px;left:27px;right:auto;width:2px;height:auto}
-  .num{position:absolute;left:0;top:0}
-  .steps h3{margin-top:0;padding-top:15px}
+  .steps li{padding:0 0 48px 96px}
+  .steps li:last-child{padding:0 0 0 96px}
+  .steps li:before,.steps li:not(:last-child):before{inset:0 auto 0 0;width:68px;height:auto;border-top-right-radius:36px}
+  .num{position:absolute;left:0;top:18px;font-size:34px}
+  .steps h3{margin-top:0;padding-top:20px}
 }}
 @media (max-width:767px){#jak:has(#jak-2:checked){
   .steps{margin-top:36px}
-  .steps li{padding:0 0 36px 64px}
-  .steps li:not(:last-child):before{top:54px;bottom:10px;left:21px}
-  .num{width:44px;height:44px;font-size:20px;border-top-right-radius:20px}
-  .steps h3{font-size:20px;padding-top:10px}
+  .steps li{padding:0 0 36px 72px}
+  .steps li:last-child{padding:0 0 0 72px}
+  .steps li:before,.steps li:not(:last-child):before{width:50px;border-top-right-radius:28px}
+  .num{font-size:28px;top:16px}
+  .steps h3{font-size:20px;padding-top:16px}
 }}
 
 /* strona wyceny: opakowanie .wyc-tx działa tylko w wariancie 2 */
 .wyc-tx{display:contents}
 .wyc .switch{top:16px;right:var(--pad)}
 @media (max-width:767px){.wyc:has(.switch){padding-top:76px}}
-/* wariant 2: jasny układ jak w 1, ale kontakt na zielono, a kroki na linii ze znaczkami; do 1024 formularz stoi przed krokami */
+/* wariant 2: jasny układ jak w 1, ale kontakt na zielono, a kroki na linii z łukiem; do 1024 formularz stoi przed krokami */
 .wyc:has(#wyc-2:checked){
   grid-template-rows:auto 1fr;row-gap:48px;
   .wyc-info{display:contents}
@@ -415,11 +417,11 @@ a.btn:active,button.btn:active{transform:none}
   .contact a:hover{text-decoration-color:currentColor}
   .contact :focus-visible{outline-color:#fff}
   .next-h{font-size:24px;margin-bottom:24px}
-  .next li{position:relative;display:block;min-height:44px;padding:0 0 42px 64px;border:0}
+  .next li{position:relative;display:block;padding:0 0 32px 72px;border:0}
   .next li:last-child{padding-bottom:0}
-  .next li:not(:last-child):before{content:"";position:absolute;left:21px;top:54px;bottom:10px;width:2px;background:var(--green)}
-  .next .n{position:absolute;left:0;top:0;display:grid;place-items:center;width:44px;height:44px;background:var(--green);color:#fff;border-radius:var(--r) 20px var(--r) var(--r);font:500 20px/1 "General Sans",sans-serif}
-  .next li>span:last-child{display:block;padding-top:9px}
+  .next li:before{content:"";position:absolute;inset:0 auto 0 0;width:50px;border:solid var(--green);border-width:2px 2px 0 0;clip-path:inset(0 0 1.5px 1.5px);border-top-right-radius:28px}
+  .next .n{position:absolute;left:0;top:16px;font:500 28px/1 "General Sans",sans-serif;letter-spacing:-.03em}
+  .next li>span:last-child{display:block;padding-top:14px}
 }
 @media (max-width:1024px){.wyc:has(#wyc-2:checked){
   grid-template-rows:none;row-gap:40px;
