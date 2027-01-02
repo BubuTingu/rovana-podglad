@@ -378,12 +378,11 @@ a.btn:active,button.btn:active{transform:none}
 @media (max-width:1024px){.switch{top:9px}}
 @media (max-width:767px){.switch span{padding:9px}}
 
-/* strona wyceny: opakowanie .wyc-tx działa tylko w wariancie 2 */
-.wyc-tx{display:contents}
+/* strona wyceny */
 .wyc .switch{top:16px;right:var(--pad)}
 @media (max-width:767px){.wyc:has(.switch){padding-top:76px}}
-/* wariant 2: jasny układ jak w 1, ale kontakt na zielono, a kroki na linii z łukiem; do 1024 formularz stoi przed krokami */
-.wyc:has(:is(#wyc-2,#wyc-3,#wyc-4,#wyc-5):checked){
+/* jasny układ, kontakt na zielono, kroki na linii z łukiem; do 1024 formularz stoi przed krokami */
+.wyc{
   grid-template-rows:auto 1fr;row-gap:48px;
   .wyc-info{display:contents}
   .wyc-tx{display:flex;flex-direction:column;gap:32px;grid-column:1;grid-row:1}
@@ -402,19 +401,19 @@ a.btn:active,button.btn:active{transform:none}
   .next .n{position:absolute;left:0;top:16px;font:500 28px/1 "General Sans",sans-serif;letter-spacing:-.03em}
   .next li>span:last-child{display:block;padding-top:14px}
 }
-@media (max-width:1024px){.wyc:has(:is(#wyc-2,#wyc-3,#wyc-4,#wyc-5):checked){
+@media (max-width:1024px){.wyc{
   grid-template-rows:none;row-gap:40px;
   #box{grid-column:1;grid-row:2}
   .wyc-next{grid-row:3;margin-top:16px}
 }}
-@media (max-width:767px){.wyc:has(:is(#wyc-2,#wyc-3,#wyc-4,#wyc-5):checked){
+@media (max-width:767px){.wyc{
   row-gap:28px;
   .wyc-tx{gap:24px}
   .contact{padding:24px;border-top-right-radius:48px}
 }}
 
-/* wariant 3: linia z kropkami między numerem a tekstem, zaczyna się łukiem */
-.wyc:has(#wyc-3:checked){
+/* strona wyceny, wariant 1: linia z kropkami między numerem a tekstem, zaczyna się łukiem */
+.wyc:has(#wyc-1:checked){
   .next li{padding-left:76px}
   .next li:before{border-width:0 2px 0 0;border-radius:0;clip-path:none}
   .next li:first-child:before{border-width:2px 2px 0 0;border-top-right-radius:24px;bottom:-2px;clip-path:inset(0 0 1.5px 1.5px)}
@@ -422,7 +421,7 @@ a.btn:active,button.btn:active{transform:none}
   .next li:after{content:"";position:absolute;left:44px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--green)}
   .next .n{top:14px;font-size:26px}
 }
-.wyc:has(:is(#wyc-2,#wyc-4):checked){
+.wyc:has(#wyc-2:checked){
   .next{max-width:560px}
   .next li{padding:0 40px 32px 44px}
   .next li:first-child{padding-top:44px}
@@ -437,8 +436,8 @@ a.btn:active,button.btn:active{transform:none}
   .next li>span:last-child{padding-top:0}
 }
 
-/* wariant 4: jak 2, ale łuk zamyka listę od dołu */
-.wyc:has(#wyc-4:checked){
+/* strona wyceny, wariant 2: linia po prawej, łuk zamyka listę od dołu */
+.wyc:has(#wyc-2:checked){
   .next li:first-child{padding-top:0}
   .next li:last-child{padding-bottom:36px}
   .next li:first-child:before{top:13px;bottom:0;width:2px;border-width:0 2px 0 0;border-radius:0;clip-path:none}
@@ -464,8 +463,8 @@ a.btn:active,button.btn:active{transform:none}
   }
 }
 
-/* strona wyceny, wariant 5: jak 3, ale linia biegnie po lewej, a do każdego kroku odchodzi od niej łuk z kropką */
-.wyc:has(#wyc-5:checked){
+/* strona wyceny, wariant 3: jak 1, ale linia biegnie po lewej, a do każdego kroku odchodzi od niej łuk z kropką */
+.wyc:has(#wyc-3:checked){
   .next li{padding-left:82px}
   .next li:before{inset:0 auto 0 0;box-sizing:border-box;width:2px;border-width:0 0 0 2px;border-radius:0;clip-path:none}
   .next li:last-child:before{display:none}
@@ -635,9 +634,7 @@ a.btn:active,button.btn:active{transform:none}
   <div class="switch" role="radiogroup" aria-label="Wariant strony z wyceną">
     <label><input type="radio" name="wyc" id="wyc-1" autocomplete="off"><span>Wariant 1</span></label>
     <label><input type="radio" name="wyc" id="wyc-2" autocomplete="off"><span>Wariant 2</span></label>
-    <label><input type="radio" name="wyc" id="wyc-3" autocomplete="off"><span>Wariant 3</span></label>
-    <label><input type="radio" name="wyc" id="wyc-4" autocomplete="off"><span>Wariant 4</span></label>
-    <label><input type="radio" name="wyc" id="wyc-5" autocomplete="off" checked><span>Wariant 5</span></label>
+    <label><input type="radio" name="wyc" id="wyc-3" autocomplete="off" checked><span>Wariant 3</span></label>
   </div>
   <div class="wyc-info">
     <div class="wyc-tx">
