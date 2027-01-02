@@ -29,7 +29,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Satoshi,system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--text);font-family:Satoshi,system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 ::selection{background:var(--green);color:#fff}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -197,7 +197,8 @@ a.btn:active,button.btn:active{transform:none}
 .cta-tx{border-top-left-radius:var(--lp);border-bottom-left-radius:var(--lp)}
 
 /* stopka */
-.foot{border-radius:0 var(--R) 0 0;background:var(--dark);color:var(--d-muted);font-size:15px;line-height:1.6}
+/* gdy strona jest niższa niż ekran (np. wycena na 4K), stopka i tak stoi na samym dole */
+.foot{position:sticky;top:100vh;border-radius:0 var(--R) 0 0;background:var(--dark);color:var(--d-muted);font-size:15px;line-height:1.6}
 .foot-in{padding-top:104px;padding-bottom:88px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
 .foot-col{display:flex;flex-direction:column;gap:12px}
 .foot-col b{color:var(--d-text);font-weight:700;margin-bottom:4px}
