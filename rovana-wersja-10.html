@@ -373,30 +373,36 @@ a.btn:active,button.btn:active{transform:none}
 .switch input:focus-visible+span{outline:2px solid var(--green);outline-offset:2px}
 @media (max-width:1024px){.switch{top:9px}}
 
-/* jak pracujemy, wariant 2: linia rysuje łuk z sygnetu nad każdym krokiem, numer stoi pod łukiem */
+/* jak pracujemy, wariant 2: jedna linia z jednym łukiem jak w 3, ale bez kropek; numery stoją na linii i ją przerywają */
 #jak:has(#jak-2:checked){
-  .steps{margin-top:60px;column-gap:24px}
-  .steps li,.steps li:last-child{padding:30px 24px 0 0}
+  .steps{margin-top:60px}
+  .steps li,.steps li:last-child{padding:0 40px 0 0}
   .steps li:after{display:none}
-  .steps li:before,.steps li:not(:last-child):before{content:"";position:absolute;inset:0 0 auto 0;width:auto;height:112px;background:none;border:solid var(--green);border-width:2px 2px 0 0;clip-path:inset(0 0 1.5px 1.5px);border-top-right-radius:72px}
-  .num{display:block;font:500 48px/1 "General Sans",sans-serif;letter-spacing:-.03em}
-  .steps h3{margin-top:46px;font-size:22px}
+  .steps li:before,.steps li:not(:last-child):before{content:"";position:absolute;inset:19px 16px auto 0;width:auto;height:0;background:none;border:solid var(--green);border-width:2px 0 0}
+  .steps li:last-child:before{right:0;height:96px;border-width:2px 2px 0 0;border-top-right-radius:72px;clip-path:inset(0 0 1.5px 0)}
+  .num{position:relative;display:table;padding-right:16px;background:var(--dark);font:500 40px/1 "General Sans",sans-serif;letter-spacing:-.03em}
+  .steps h3{margin-top:28px;font-size:22px}
 }
 @media (max-width:1024px){#jak:has(#jak-2:checked){
-  .steps{margin-top:44px}
-  .steps li{padding:0 0 48px 96px}
-  .steps li:last-child{padding:0 0 0 96px}
-  .steps li:before,.steps li:not(:last-child):before{inset:0 auto 0 0;width:68px;height:auto;border-top-right-radius:36px}
-  .num{position:absolute;left:0;top:18px;font-size:34px}
-  .steps h3{margin-top:0;padding-top:20px}
+  .steps{margin-top:40px}
+  .steps li{padding:0 0 44px 84px}
+  .steps li:first-child{padding-top:34px}
+  .steps li:last-child{padding:0 0 0 84px}
+  .steps li:before,.steps li:not(:last-child):before{inset:0 auto 0 0;box-sizing:border-box;width:30px;height:auto;border-width:0 2px 0 0}
+  .steps li:first-child:before{bottom:-2px;border-width:2px 2px 0 0;border-top-right-radius:24px;clip-path:inset(0 0 1.5px 1.5px)}
+  .steps li:last-child:before{display:none}
+  .num{position:absolute;left:0;top:0;display:block;width:58px;padding:6px 0;text-align:center;font-size:30px}
+  .steps li:first-child .num{top:34px}
+  .steps h3{margin-top:0;padding-top:9px}
 }}
 @media (max-width:767px){#jak:has(#jak-2:checked){
-  .steps{margin-top:36px}
-  .steps li{padding:0 0 36px 72px}
-  .steps li:last-child{padding:0 0 0 72px}
-  .steps li:before,.steps li:not(:last-child):before{width:50px;border-top-right-radius:28px}
-  .num{font-size:28px;top:16px}
-  .steps h3{font-size:20px;padding-top:16px}
+  .steps{margin-top:32px}
+  .steps li{padding:0 0 34px 64px}
+  .steps li:last-child{padding:0 0 0 64px}
+  .steps li:before,.steps li:not(:last-child):before{width:24px}
+  .steps li:first-child:before{border-top-right-radius:22px}
+  .num{width:46px;font-size:26px}
+  .steps h3{font-size:20px;padding-top:8px}
 }}
 
 /* strona wyceny: opakowanie .wyc-tx działa tylko w wariancie 2 */
@@ -474,6 +480,16 @@ a.btn:active,button.btn:active{transform:none}
   .next li:last-child:before{bottom:auto;height:27px}
   .next li:after{content:"";position:absolute;left:44px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--green)}
   .next .n{top:14px;font-size:26px}
+}
+.wyc:has(#wyc-2:checked){
+  .next li{padding-left:64px}
+  .next li:first-child{padding-top:34px}
+  .next li:before{box-sizing:border-box;width:24px;border-width:0 2px 0 0;border-radius:0;clip-path:none}
+  .next li:first-child:before{bottom:-2px;border-width:2px 2px 0 0;border-top-right-radius:22px;clip-path:inset(0 0 1.5px 1.5px)}
+  .next li:last-child:before{display:none}
+  .next .n{top:0;width:46px;padding:6px 0;text-align:center;background:var(--bg);font-size:26px}
+  .next li:first-child .n{top:34px}
+  .next li>span:last-child{padding-top:6px}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -572,8 +588,8 @@ a.btn:active,button.btn:active{transform:none}
   <!-- przełącznik roboczy: usunąć po wyborze wariantu -->
   <div class="switch" role="radiogroup" aria-label="Wariant sekcji Jak pracujemy">
     <label><input type="radio" name="jak" id="jak-1" autocomplete="off"><span>Wariant 1</span></label>
-    <label><input type="radio" name="jak" id="jak-2" autocomplete="off"><span>Wariant 2</span></label>
-    <label><input type="radio" name="jak" id="jak-3" autocomplete="off" checked><span>Wariant 3</span></label>
+    <label><input type="radio" name="jak" id="jak-2" autocomplete="off" checked><span>Wariant 2</span></label>
+    <label><input type="radio" name="jak" id="jak-3" autocomplete="off"><span>Wariant 3</span></label>
   </div>
   <div class="w">
     <div>
@@ -636,8 +652,8 @@ a.btn:active,button.btn:active{transform:none}
   <!-- przełącznik roboczy: usunąć po wyborze wariantu -->
   <div class="switch" role="radiogroup" aria-label="Wariant strony z wyceną">
     <label><input type="radio" name="wyc" id="wyc-1" autocomplete="off"><span>Wariant 1</span></label>
-    <label><input type="radio" name="wyc" id="wyc-2" autocomplete="off"><span>Wariant 2</span></label>
-    <label><input type="radio" name="wyc" id="wyc-3" autocomplete="off" checked><span>Wariant 3</span></label>
+    <label><input type="radio" name="wyc" id="wyc-2" autocomplete="off" checked><span>Wariant 2</span></label>
+    <label><input type="radio" name="wyc" id="wyc-3" autocomplete="off"><span>Wariant 3</span></label>
   </div>
   <div class="wyc-info">
     <div class="wyc-tx">
